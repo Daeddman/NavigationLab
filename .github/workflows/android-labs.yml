@@ -2,7 +2,7 @@ name: Android labs
 
 on:
   push:
-    branches: [lab2-navigation, lab3-lists]
+    branches: [lab2-navigation, lab3-lists, lab4-room]
   workflow_dispatch:
 
 permissions:

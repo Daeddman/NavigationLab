@@ -44,7 +44,7 @@ class NavigationFlowTest {
         compose.onNodeWithText("Відкрити статистику").performClick()
         compose.onNodeWithText("Відкрити довідку").performClick()
         compose.onNodeWithText("Повідомлення").performClick()
-        compose.onNodeWithText("Змінити повідомлення").assertIsDisplayed()
+        compose.onNodeWithText("Додати гру").assertIsDisplayed()
         compose.onNodeWithText("Лічильник").performClick()
         compose.onNodeWithTag("counter_help").assertIsDisplayed()
         compose.onNodeWithText("На початок лічильника").performClick()

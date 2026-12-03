@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             NavigationLabTheme {
-                NavigationLabApp(model)
+                NavigationLabApp(model, ViewModelProvider(this)[com.example.navigationlab.viewmodel.DatabaseViewModel::class.java])
             }
         }
     }

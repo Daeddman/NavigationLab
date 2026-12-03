@@ -24,7 +24,7 @@ import com.example.navigationlab.viewmodel.LabViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun NavigationLabApp(model: LabViewModel) {
+fun NavigationLabApp(model: LabViewModel, databaseModel: com.example.navigationlab.viewmodel.DatabaseViewModel) {
     val state by model.state.collectAsStateWithLifecycle()
 
     // Навігація належить UI; дані та обробка кнопок залишаються у ViewModel.
@@ -78,12 +78,7 @@ fun NavigationLabApp(model: LabViewModel) {
                     onAdd = model::incrementCounter,
                     modifier = screenModifier,
                 )
-                AppDestinations.MESSAGE -> MessageScreen(
-                    changed = state.messageChanged,
-                    gamingItems = state.gamingItems,
-                    onChange = model::toggleMessage,
-                    modifier = screenModifier,
-                )
+                AppDestinations.MESSAGE -> com.example.navigationlab.ui.screens.DatabaseScreen(databaseModel, screenModifier)
                 AppDestinations.SCORE -> ScoreScreen(
                     score = state.score,
                     onAdd = model::addPoints,
