@@ -18,7 +18,6 @@ import androidx.navigation.compose.rememberNavController
 import com.example.navigationlab.navigation.AppDestinations
 import com.example.navigationlab.navigation.CounterNavigationGraph
 import com.example.navigationlab.ui.screens.CounterNavigationScreen
-import com.example.navigationlab.ui.screens.MessageScreen
 import com.example.navigationlab.ui.screens.ScoreScreen
 import com.example.navigationlab.viewmodel.LabViewModel
 

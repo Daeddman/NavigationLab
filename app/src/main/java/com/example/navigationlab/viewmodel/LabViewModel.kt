@@ -3,18 +3,14 @@ package com.example.navigationlab.viewmodel
 import androidx.lifecycle.ViewModel
 import com.example.navigationlab.model.LabState
 import com.example.navigationlab.navigation.AppDestinations
-import com.example.navigationlab.repository.DemoGamingRepository
-import com.example.navigationlab.repository.GamingRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-class LabViewModel(
-    repository: GamingRepository = DemoGamingRepository(),
-) : ViewModel() {
+class LabViewModel : ViewModel() {
     // Змінювати стан може тільки ViewModel.
-    private val _state = MutableStateFlow(LabState(gamingItems = repository.getItems()))
+    private val _state = MutableStateFlow(LabState())
 
     // Інтерфейс отримує стан лише для читання.
     val state: StateFlow<LabState> = _state.asStateFlow()

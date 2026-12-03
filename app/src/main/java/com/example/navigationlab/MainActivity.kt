@@ -16,9 +16,11 @@ class MainActivity : ComponentActivity() {
 
         val model = ViewModelProvider(this)[LabViewModel::class.java]
 
+        val databaseModel = ViewModelProvider(this)[com.example.navigationlab.viewmodel.DatabaseViewModel::class.java]
+
         setContent {
             NavigationLabTheme {
-                NavigationLabApp(model, ViewModelProvider(this)[com.example.navigationlab.viewmodel.DatabaseViewModel::class.java])
+                NavigationLabApp(model, databaseModel)
             }
         }
     }
