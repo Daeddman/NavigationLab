@@ -11,31 +11,31 @@ import androidx.compose.ui.test.hasText
 import org.junit.Rule
 import org.junit.Test
 
-class LibraryListTest {
+class GamingListTest {
     @get:Rule
     val compose = createAndroidComposeRule<MainActivity>()
 
     @Test
     fun mixedListScrollsAndMessageButtonStaysVisible() {
         compose.onNodeWithText("Повідомлення").performClick()
-        compose.onNodeWithTag("library_list").assertIsDisplayed()
-        compose.onNodeWithText("Лісова пісня").assertIsDisplayed()
-        compose.onNodeWithTag("library_list").performScrollToNode(hasText("Царівна"))
-        compose.onNodeWithText("Царівна").assertIsDisplayed()
+        compose.onNodeWithTag("gaming_list").assertIsDisplayed()
+        compose.onNodeWithText("Космічна арена").assertIsDisplayed()
+        compose.onNodeWithTag("gaming_list").performScrollToNode(hasText("Турнір чемпіонів"))
+        compose.onNodeWithText("Турнір чемпіонів").assertIsDisplayed()
         compose.onNodeWithText("Змінити повідомлення").performClick()
         compose.onNodeWithText("Гарного дня!").assertIsDisplayed()
         compose.activityRule.scenario.recreate()
         compose.onNodeWithText("Гарного дня!").assertIsDisplayed()
-        compose.onNodeWithText("Царівна").assertIsDisplayed()
+        compose.onNodeWithText("Турнір чемпіонів").assertIsDisplayed()
     }
 
     @Test
     fun horizontalListInsideVerticalListScrollsIndependently() {
         compose.onNodeWithText("Повідомлення").performClick()
-        compose.onNodeWithTag("library_list").performScrollToIndex(2)
-        compose.onNodeWithTag("authors_row_row_featured").performScrollToIndex(4)
-        compose.onNodeWithText("Ольга Кобилянська").assertIsDisplayed()
-        compose.onNodeWithTag("library_list").performScrollToNode(hasText("Царівна"))
-        compose.onNodeWithText("Царівна").assertIsDisplayed()
+        compose.onNodeWithTag("gaming_list").performScrollToIndex(2)
+        compose.onNodeWithTag("players_row_row_featured").performScrollToIndex(4)
+        compose.onNodeWithText("Nova").assertIsDisplayed()
+        compose.onNodeWithTag("gaming_list").performScrollToNode(hasText("Турнір чемпіонів"))
+        compose.onNodeWithText("Турнір чемпіонів").assertIsDisplayed()
     }
 }

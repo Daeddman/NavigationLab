@@ -12,19 +12,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.example.navigationlab.model.AuthorRow
+import com.example.navigationlab.model.PlayerRow
 
 @Composable
-fun AuthorRowCard(row: AuthorRow, modifier: Modifier = Modifier) {
+fun PlayerRowCard(row: PlayerRow, modifier: Modifier = Modifier) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(row.title, style = MaterialTheme.typography.titleMedium)
         // Горизонтальна прокрутка всередині вертикальної не потребує verticalScroll.
         LazyRow(
-            modifier = Modifier.fillMaxWidth().testTag("authors_row_${row.id}"),
+            modifier = Modifier.fillMaxWidth().testTag("players_row_${row.id}"),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            items(items = row.authors, key = { it.id }) { author ->
-                AuthorCard(author = author, modifier = Modifier.width(220.dp))
+            items(items = row.players, key = { it.id }) { player ->
+                PlayerCard(player = player, modifier = Modifier.width(220.dp))
             }
         }
     }

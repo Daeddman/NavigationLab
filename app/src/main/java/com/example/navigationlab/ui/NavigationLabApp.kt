@@ -80,7 +80,7 @@ fun NavigationLabApp(model: LabViewModel) {
                 )
                 AppDestinations.MESSAGE -> MessageScreen(
                     changed = state.messageChanged,
-                    libraryItems = state.libraryItems,
+                    gamingItems = state.gamingItems,
                     onChange = model::toggleMessage,
                     modifier = screenModifier,
                 )

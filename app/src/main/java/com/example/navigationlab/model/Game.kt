@@ -1,7 +1,8 @@
 package com.example.navigationlab.model
 
-data class AuthorRow(
+data class Game(
     override val id: String,
     val title: String,
-    val authors: List<Author>,
-) : LibraryItem
+    val genre: String,
+    val maxPlayers: Int,
+) : GamingItem

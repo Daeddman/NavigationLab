@@ -9,19 +9,19 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.navigationlab.model.Book
+import com.example.navigationlab.model.Game
 
 @Composable
-fun BookCard(book: Book, modifier: Modifier = Modifier) {
+fun GameCard(game: Game, modifier: Modifier = Modifier) {
     Card(modifier = modifier) {
         Column(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("Книга", style = MaterialTheme.typography.labelLarge)
-            Text(book.title, style = MaterialTheme.typography.titleMedium)
-            Text("Автор: ${book.author.name}")
-            Text("Сторінок: ${book.pages}")
+            Text("Гра", style = MaterialTheme.typography.labelLarge)
+            Text(game.title, style = MaterialTheme.typography.titleMedium)
+            Text("Жанр: ${game.genre}")
+            Text("Максимум гравців: ${game.maxPlayers}")
         }
     }
 }

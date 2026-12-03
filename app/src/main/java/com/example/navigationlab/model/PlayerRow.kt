@@ -1,8 +1,7 @@
 package com.example.navigationlab.model
 
-data class Book(
+data class PlayerRow(
     override val id: String,
     val title: String,
-    val pages: Int,
-    val author: Author,
-) : LibraryItem
+    val players: List<Player>,
+) : GamingItem
